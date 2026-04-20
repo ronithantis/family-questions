@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hub2Care – מצגת פלטפורמה</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0e17;
+  --card: #1a2236;
+  --accent: #25D366;
+  --accent2: #06cf9c;
+  --teal: #2a9d8f;
+  --blue: #3b82f6;
+  --purple: #8b5cf6;
+  --orange: #f59e0b;
+  --pink: #ec4899;
+  --cyan: #06b6d4;
+  --text: #f1f5f9;
+  --text2: #94a3b8;
+  --text3: #64748b;
+  --wa-out: #005c4b;
+  --wa-in: #1f2c34;
+  --wa-bg: #0b141a;
+  --shadow: 0 25px 60px rgba(0,0,0,0.4);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'Heebo',sans-serif; background:var(--bg); color:var(--text); overflow-x:hidden; -webkit-font-smoothing:antialiased; }
+
+.hero { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; overflow:hidden; padding:40px 20px; }
+.hero::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 20% 50%,rgba(37,211,102,0.07) 0%,transparent 60%),radial-gradient(ellipse at 80% 20%,rgba(59,130,246,0.05) 0%,transparent 50%); z-index:0; }
+.hero-content { position:relative; z-index:2; max-width:900px; width:100%; text-align:center; }
+.hero-badge { display:inline-flex; align-items:center; gap:8px; background:rgba(37,211,102,0.1); border:1px solid rgba(37,211,102,0.2); border-radius:100px; padding:8px 20px; font-size:14px; color:var(--accent); font-weight:500; margin-bottom:30px; animation:fadeDown .8s ease; }
+.hero-badge .dot { width:8px; height:8px; background:var(--accent); border-radius:50%; animation:pulse-dot 2s infinite; }
+@keyframes pulse-dot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.7)} }
+.hero-img-wrap { position:relative; width:100%; max-width:720px; margin:0 auto 40px; border-radius:20px; overflow:hidden; animation:fadeUp 1s ease; box-shadow:var(--shadow); }
+.hero-img-wrap img { width:100%; display:block; filter:brightness(.85); }
+.hero-overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(10,14,23,.95) 0%,rgba(10,14,23,.4) 35%,transparent 65%); display:flex; flex-direction:column; justify-content:flex-end; padding:40px 30px; }
+.hero-overlay .quote { font-size:22px; font-weight:300; line-height:1.7; color:#fff; text-shadow:0 2px 20px rgba(0,0,0,.5); text-align:right; }
+.hero-overlay .quote em { color:var(--accent); font-style:normal; font-weight:600; }
+.hero h1 { font-size:clamp(34px,5.5vw,60px); font-weight:900; line-height:1.2; margin-bottom:20px; animation:fadeUp 1s ease .2s both; background:linear-gradient(135deg,#fff 0%,var(--accent2) 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.hero p.sub { font-size:20px; color:var(--text2); line-height:1.7; max-width:620px; margin:0 auto 40px; animation:fadeUp 1s ease .4s both; }
+.scroll-cta { display:inline-flex; align-items:center; gap:10px; background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#000; font-weight:700; font-size:18px; padding:16px 40px; border-radius:100px; border:none; cursor:pointer; animation:fadeUp 1s ease .6s both; transition:all .3s; font-family:'Heebo',sans-serif; }
+.scroll-cta:hover { transform:translateY(-3px); box-shadow:0 15px 40px rgba(37,211,102,.3); }
+.scroll-cta .arrow { font-size:22px; animation:bounce-d 1.5s infinite; }
+@keyframes bounce-d { 0%,100%{transform:translateY(0)} 50%{transform:translateY(5px)} }
+
+.chat-section { max-width:820px; margin:0 auto; padding:0 20px 100px; }
+.sec-header { text-align:center; margin-bottom:50px; padding-top:40px; }
+.sec-header h2 { font-size:32px; font-weight:800; margin-bottom:10px; }
+.sec-header p { font-size:16px; color:var(--text3); }
+
+.phone-frame { background:var(--wa-bg); border-radius:24px; overflow:hidden; box-shadow:var(--shadow),0 0 0 1px rgba(255,255,255,.05); }
+.wa-header { background:#1f2c34; padding:14px 20px; display:flex; align-items:center; gap:12px; border-bottom:1px solid rgba(255,255,255,.05); position:sticky; top:0; z-index:10; }
+.wa-header .avatar { width:42px; height:42px; border-radius:50%; background:linear-gradient(135deg,var(--accent),var(--accent2)); display:flex; align-items:center; justify-content:center; font-size:18px; font-weight:800; color:#000; }
+.wa-header .info h3 { font-size:16px; font-weight:600; color:#e9edef; }
+.wa-header .info span { font-size:12px; color:var(--text3); }
+.wa-body { padding:20px 14px; display:flex; flex-direction:column; gap:4px; background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.015'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+.date-div { text-align:center; margin:14px 0; }
+.date-div span { background:#1d2b36; color:rgba(255,255,255,.5); font-size:12px; padding:5px 14px; border-radius:8px; }
+
+.chat-pair { margin-bottom:24px; }
+.msg-q { max-width:85%; padding:10px 14px 6px; border-radius:12px 4px 12px 12px; font-size:14.5px; line-height:1.65; background:var(--wa-out); margin-left:auto; color:#e9edef; opacity:0; transform:translateX(-30px); transition:all .5s cubic-bezier(.16,1,.3,1); }
+.msg-q.show { opacity:1; transform:translateX(0); }
+.q-text { font-weight:500; }
+.q-num { display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:50%; background:rgba(255,255,255,.15); font-size:11px; font-weight:700; margin-left:6px; vertical-align:middle; }
+.msg-time { font-size:11px; color:rgba(255,255,255,.4); display:flex; align-items:center; gap:4px; justify-content:flex-end; direction:ltr; margin-top:3px; }
+.msg-time .checks { color:#53bdeb; font-size:14px; }
+
+.msg-a-wrap { max-width:92%; margin-right:auto; margin-top:4px; overflow:hidden; max-height:0; opacity:0; transform:translateY(20px) scale(.97); transition:max-height .8s cubic-bezier(.16,1,.3,1),opacity .5s ease .15s,transform .5s cubic-bezier(.16,1,.3,1) .15s; }
+.msg-a-wrap.show { max-height:600px; opacity:1; transform:translateY(0) scale(1); }
+.msg-a { padding:10px 14px 8px; border-radius:4px 12px 12px 12px; font-size:14px; line-height:1.6; background:var(--wa-in); color:#e9edef; }
+.answer-label { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:var(--accent); margin-bottom:6px; }
+.hub-icon { width:18px; height:18px; background:linear-gradient(135deg,var(--accent),var(--accent2)); border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:10px; color:#000; font-weight:900; }
+.answer-body { font-size:13.5px; color:#d1d7db; line-height:1.65; margin-bottom:4px; }
+
+.tool-cards { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+.tool-card { display:inline-flex; align-items:center; gap:6px; padding:6px 13px; border-radius:10px; font-size:12px; font-weight:600; border:1px solid; transition:all .3s; cursor:default; }
+.tool-card:hover { transform:translateY(-1px); filter:brightness(1.2); }
+.tool-card.calc { background:rgba(245,158,11,.1); border-color:rgba(245,158,11,.25); color:#fbbf24; }
+.tool-card.tool { background:rgba(139,92,246,.1); border-color:rgba(139,92,246,.25); color:#a78bfa; }
+.tool-card.guide { background:rgba(6,182,212,.1); border-color:rgba(6,182,212,.25); color:#22d3ee; }
+.tool-card.info { background:rgba(59,130,246,.1); border-color:rgba(59,130,246,.25); color:#60a5fa; }
+.tool-card.community { background:rgba(236,72,153,.1); border-color:rgba(236,72,153,.25); color:#f472b6; }
+.tool-card.mgmt { background:rgba(42,157,143,.1); border-color:rgba(42,157,143,.25); color:#5eead4; }
+.tc-icon { font-size:14px; }
+
+.typing-indicator { display:none; max-width:80px; padding:12px 18px; border-radius:4px 16px 16px 16px; background:var(--wa-in); margin-right:auto; margin-top:4px; margin-bottom:4px; }
+.typing-indicator.active { display:flex; gap:5px; align-items:center; }
+.typing-indicator span { width:7px; height:7px; border-radius:50%; background:rgba(255,255,255,.4); animation:typingBounce 1.4s infinite; }
+.typing-indicator span:nth-child(2) { animation-delay:.2s; }
+.typing-indicator span:nth-child(3) { animation-delay:.4s; }
+@keyframes typingBounce { 0%,60%,100%{transform:translateY(0);opacity:.4} 30%{transform:translateY(-6px);opacity:1} }
+
+.tools-showcase { max-width:1000px; margin:0 auto; padding:40px 20px 100px; }
+.tools-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(175px,1fr)); gap:14px; margin-top:40px; }
+.ts-card { background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.06); border-radius:14px; padding:20px 16px; text-align:center; transition:all .4s; opacity:0; transform:translateY(15px); }
+.ts-card.visible { opacity:1; transform:translateY(0); }
+.ts-card:hover { background:rgba(37,211,102,.05); border-color:rgba(37,211,102,.15); transform:translateY(-3px); }
+.ts-card .ts-icon { width:44px; height:44px; margin:0 auto 12px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:22px; }
+.ts-card .ts-icon.teal { background:rgba(42,157,143,.15); }
+.ts-card .ts-icon.blue { background:rgba(59,130,246,.15); }
+.ts-card .ts-icon.purple { background:rgba(139,92,246,.15); }
+.ts-card .ts-icon.orange { background:rgba(245,158,11,.15); }
+.ts-card .ts-icon.pink { background:rgba(236,72,153,.15); }
+.ts-card .ts-icon.cyan { background:rgba(6,182,212,.15); }
+.ts-card .ts-name { font-size:13px; font-weight:600; color:var(--text); line-height:1.4; }
+
+.summary-section { max-width:900px; margin:0 auto; padding:80px 20px 100px; }
+.summary-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:18px; margin-top:40px; }
+.summary-card { background:var(--card); border-radius:16px; padding:26px 22px; border:1px solid rgba(255,255,255,.05); transition:all .3s; opacity:0; transform:translateY(20px); }
+.summary-card.visible { opacity:1; transform:translateY(0); }
+.summary-card:hover { transform:translateY(-4px); border-color:rgba(37,211,102,.2); box-shadow:0 20px 40px rgba(0,0,0,.3); }
+.summary-card .s-icon { font-size:30px; margin-bottom:14px; }
+.summary-card .s-num { font-size:36px; font-weight:900; background:linear-gradient(135deg,var(--accent),var(--accent2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:4px; }
+.summary-card .s-label { font-size:14px; color:var(--text2); font-weight:500; }
+
+.cta-section { text-align:center; padding:80px 20px 120px; position:relative; }
+.cta-section::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at center,rgba(37,211,102,.06) 0%,transparent 70%); }
+.cta-section h2 { font-size:38px; font-weight:900; margin-bottom:18px; position:relative; }
+.cta-section p { font-size:18px; color:var(--text2); margin-bottom:36px; position:relative; }
+.cta-btn { display:inline-flex; align-items:center; gap:12px; background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#000; font-weight:700; font-size:20px; padding:18px 48px; border-radius:100px; border:none; cursor:pointer; font-family:'Heebo',sans-serif; position:relative; transition:all .3s; }
+.cta-btn:hover { transform:scale(1.05); box-shadow:0 20px 50px rgba(37,211,102,.3); }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+
+@media(max-width:600px) {
+  .hero h1{font-size:30px} .hero p.sub{font-size:16px} .hero-overlay .quote{font-size:17px}
+  .msg-q{max-width:90%;font-size:13.5px} .msg-a-wrap{max-width:96%}
+  .summary-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .tools-grid{grid-template-columns:repeat(3,1fr);gap:10px} .ts-card{padding:14px 10px} .ts-card .ts-name{font-size:11px}
+  .cta-section h2{font-size:26px}
+}
+::-webkit-scrollbar{width:6px} ::-webkit-scrollbar-track{background:transparent} ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:3px}
+</style>
+</head>
+<body>
+
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <div class="hero-badge"><span class="dot"></span> מצגת אינטראקטיבית</div>
+    <div class="hero-img-wrap">
+      <img src="/mnt/user-data/uploads/20260128_0821_Image_Generation_simple_compose_01kg1m5jynek381wa3akrrv609.png" alt="משפחה">
+      <div class="hero-overlay">
+        <div class="quote">"אבא הולך ומתדרדר...<br>יותר ויותר שעות אני נדרש <em>ללוות אותו ולסייע</em>.<br><em>אני חייב עזרה.</em>"</div>
+      </div>
+    </div>
+    <h1>כשהמשפחה צריכה תשובות —<br>Hub2Care נותנת מענה</h1>
+    <p class="sub">הפלטפורמה המלאה לניהול הטיפול בהורה המזדקן.<br>כל השאלות. כל הכלים. במקום אחד.</p>
+    <button class="scroll-cta" onclick="document.getElementById('chat').scrollIntoView({behavior:'smooth'})">גלו את המסע <span class="arrow">↓</span></button>
+  </div>
+</section>
+
+<section class="chat-section" id="chat">
+  <div class="sec-header">
+    <h2>השאלות שכל משפחה שואלת</h2>
+    <p>גללו למטה — כל שאלה חושפת את המענה של Hub2Care</p>
+  </div>
+  <div class="phone-frame">
+    <div class="wa-header">
+      <div class="avatar">H</div>
+      <div class="info"><h3>Hub2Care – קבוצת המשפחה</h3><span>אונליין</span></div>
+    </div>
+    <div class="wa-body" id="chatBody">
+      <div class="date-div"><span>היום</span></div>
+      <div class="typing-indicator" id="typingDots"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="tools-showcase" id="tools">
+  <div class="sec-header">
+    <h2>21 כלים דיגיטליים בפלטפורמה אחת</h2>
+    <p>כל כלי נבנה כדי לפתור בעיה אמיתית של משפחות מטפלות</p>
+  </div>
+  <div class="tools-grid" id="toolsGrid"></div>
+</section>
+
+<section class="summary-section" id="summary">
+  <div class="sec-header"><h2>הפלטפורמה במספרים</h2><p>מערכת מלאה — לא רק מידע</p></div>
+  <div class="summary-grid">
+    <div class="summary-card"><div class="s-icon">🛠️</div><div class="s-num" data-count="21">0</div><div class="s-label">כלים דיגיטליים</div></div>
+    <div class="summary-card"><div class="s-icon">📊</div><div class="s-num" data-count="6">0</div><div class="s-label">מחשבונים וסימולציות</div></div>
+    <div class="summary-card"><div class="s-icon">📖</div><div class="s-num" data-count="8">0</div><div class="s-label">מדריכים מקצועיים</div></div>
+    <div class="summary-card"><div class="s-icon">📋</div><div class="s-num" data-count="24">0</div><div class="s-label">תחומי מענה</div></div>
+    <div class="summary-card"><div class="s-icon">🤝</div><div class="s-num" data-count="100">0</div><div class="s-label">שאלות נפוצות עם מענה</div></div>
+    <div class="summary-card"><div class="s-icon">🌐</div><div class="s-num" data-count="2">0</div><div class="s-label">שפות (עברית + אנגלית)</div></div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <h2>מוכנים לשנות את עולם הסיעוד?</h2>
+  <p>Hub2Care — הפלטפורמה שמשפחות ישראל צריכות</p>
+  <button class="cta-btn">בואו נדבר ←</button>
+</section>
+
+<script>
+const D=[
+{q:"מה עושים? אבא הולך ומתדרדר...",a:"מערכת אבחון חכמה — זיהוי רמת תפקוד, מיפוי צרכים, והמלצות פעולה מותאמות אישית.",tools:[{l:"מחשבון קוד סיעודי",i:"🔍",t:"calc"},{l:"מדריך להגשת תביעת סיעוד",i:"📋",t:"guide"}],time:"09:12"},
+{q:"האם אנחנו זכאים לעובד זר?",a:"מדריך שלב אחר שלב להגשת תביעת סיעוד — איסוף מסמכים, בדיקת קוד סיעודי, והפקת דו\"ח מוכן.",tools:[{l:"מדריך להגשת תביעת סיעוד",i:"📝",t:"guide"},{l:"מחשבון קוד סיעודי",i:"🧮",t:"calc"}],time:"09:14"},
+{q:"איך משיגים אישור? 🤷‍♂️",a:"הנחיות מדויקות — תנאי זכאות, קוד סיעודי, גמלת סיעוד. כל המסמכים מרוכזים בתיק הכחול הדיגיטלי.",tools:[{l:"מדריך להגשת תביעת סיעוד",i:"📋",t:"guide"},{l:"תיק כחול",i:"📁",t:"mgmt"}],time:"09:16"},
+{q:"כמה זה עולה?! 💰",a:"סימולציית עלויות מלאה — שכר מינימום, ניכויים מותרים, הפרשות סוציאליות, ועלות חודשית אמיתית.",tools:[{l:"מחשבון שכר עובד זר (Hub2Care)",i:"🧮",t:"calc"},{l:"ניהול הוצאות הטיפול",i:"📊",t:"mgmt"}],time:"09:18"},
+{q:"מהם מקורות המימון? מה מגיע לנו?",a:"מיפוי מקיף — גמלת סיעוד, קצבת נכות, הטבות מס, סיוע מעמותות. לא משאירים כסף על השולחן.",tools:[{l:"זכויות עובד זר – מחשבון ומדריך",i:"⚖️",t:"info"},{l:"ניהול הוצאות הטיפול",i:"💰",t:"mgmt"}],time:"09:21"},
+{q:"איך מעסיקים? ישירות או דרך חברה?",a:"השוואה מפורטת בין העסקה ישירה לחברת סיעוד — יתרונות, חסרונות, עלויות, אחריות משפטית.",tools:[{l:"מדריך לחוזה העסקת עובד זר",i:"📜",t:"guide"},{l:"מחשבון שכר עובד זר",i:"🧮",t:"calc"}],time:"09:23"},
+{q:"אם אעסיק ישירות — איך אחשב שכר בלי לטעות?",a:"מחשבון שכר חכם — שעות נוספות, חגים, ניכויים, תשלומים והוצאות, כולל חישוב גמר חשבון.",tools:[{l:"מחשבון שכר עובד זר (Hub2Care)",i:"🧮",t:"calc"},{l:"מחשבון גמר חשבון",i:"💳",t:"calc"},{l:"בחירת ימי חג לעובד זר",i:"📅",t:"tool"}],time:"09:26"},
+{q:"מה עם היבטים משפטיים? צוואה, ייפוי כוח?",a:"סוויטה משפטית מלאה — ניסוח צוואה (עדים/הדדית), מדריך לייפוי כוח מתמשך, ומצפן חיים לתיעוד רצונות.",tools:[{l:"כתיבת צוואה",i:"📜",t:"tool"},{l:"מדריך לייפוי כוח מתמשך",i:"⚖️",t:"guide"},{l:"מצפן חיים",i:"🧭",t:"tool"}],time:"09:29"},
+{q:"מה צריך לדעת על חוזה ההעסקה?",a:"כלי להערכה עצמית, הבנת כל ההיבטים החשובים — שכר, שעות, חופשות, סיום העסקה. מוכן לחתימה.",tools:[{l:"מדריך לחוזה העסקת עובד זר",i:"📜",t:"guide"}],time:"09:31"},
+{q:"מה שכר המינימום? איך מחשבים?",a:"מחשבון שכר עדכני — שכר מינימום, שעות נוספות, ניכויים מותרים, בחירת חגים, וזכויות עובד מלאות.",tools:[{l:"מחשבון שכר עובד זר (Hub2Care)",i:"🧮",t:"calc"},{l:"זכויות עובד זר – מחשבון ומדריך",i:"📖",t:"info"}],time:"09:33"},
+{q:"האם נעמוד בזה כלכלית? 😰",a:"מערכת ניהול ומעקב הוצאות הטיפול — דוחות למשפחה, תכנון תקציב, ושקיפות כלכלית מלאה.",tools:[{l:"ניהול הוצאות הטיפול",i:"📊",t:"mgmt"},{l:"מחשבון שכר עובד זר",i:"💰",t:"calc"}],time:"09:35"},
+{q:"איך עושים תיאום ציפיות עם העובד הזר?",a:"טופס תיאום ציפיות במספר שפות — תפקידים, שגרת יום, גבולות. הפקת מסמך מוסכם.",tools:[{l:"תאום ציפיות עם עובד זר",i:"🤝",t:"tool"}],time:"09:38"},
+{q:"מה הזכויות של העובד?",a:"כלי אינטראקטיבי — בדיקת זכויות שכר, חופשות, פנסיה, פיצויים. מדריך מלא עם מחשבון מובנה.",tools:[{l:"זכויות עובד זר – מחשבון ומדריך",i:"⚖️",t:"info"},{l:"מדריך לעובד זר חדש",i:"🌍",t:"guide"}],time:"09:40"},
+{q:"מה אפשר לעשות כדי לתמוך באבא? מועדון? פיזיותרפיה?",a:"מיפוי הטבות קהילתיות — מועדוני יום, פיזיותרפיה, תרגול קוגניטיבי, עמותות סיוע לפי אזור.",tools:[{l:"מערכת ספקים עד הבית",i:"🏘️",t:"community"},{l:"הטבות קהילה ועמותות",i:"💜",t:"community"}],time:"09:43"},
+{q:"מי יכול לעזור לי? עמותות? שירותים?",a:"מערכת ספקים חכמה — חיפוש לפי אזור, סינון לפי שירות. מגיעים עד אליכם.",tools:[{l:"מערכת ספקים עד הבית",i:"🔍",t:"tool"}],time:"09:45"},
+{q:"איך מוצאים עובד זר טוב? 🧐",a:"מערכת ניהול ראיון — שאלות מומלצות, הערכה מובנית, תיעוד. מציאת ההתאמה המושלמת.",tools:[{l:"ניהול ראיון לגיוס עובד זר",i:"👤",t:"tool"}],time:"09:48"},
+{q:"מה עם מגבלות השפה? איך הם יתקשרו?!",a:"מדריך לעובד הזר בשפתו + כלי תקשורת חזותי — תמונות, סמלים ומשפטים מוכנים בכמה שפות.",tools:[{l:"מדריך לעובד זר חדש",i:"🌍",t:"guide"},{l:"תקשורת מטפל-מטופל",i:"💬",t:"tool"}],time:"09:51"},
+{q:"אם יתדרדר עוד — אילו חלופות מגורים יש?",a:"מידע מקיף — בתי אבות, דיור מוגן, מוסדות שיקום. השוואות ורמת שירות.",tools:[{l:"מידע חלופות מגורים",i:"🏠",t:"info"}],time:"09:53"},
+{q:"יש שירותים עד הבית?",a:"מערכת ספקים — רופאים, פיזיותרפיה, עו\"ס, ציוד רפואי. הכל מגיע אליכם.",tools:[{l:"מערכת ספקים עד הבית",i:"🚗",t:"tool"}],time:"09:55"},
+{q:"התעייפנו... מה מגיע לנו, המשפחה? 😔",a:"מיפוי זכויות המשפחה — ימי מחלה, חופשה, הכרה כמטפל, קבוצות תמיכה, וסיוע נפשי.",tools:[{l:"זכויות המשפחה ותמיכה",i:"❤️",t:"info"},{l:"הטבות קהילה ועמותות",i:"🧠",t:"community"}],time:"09:58"},
+{q:"איך מתמודדים עם קונפליקטים בין האחים?",a:"מערכת לתכנון משימות וחלוקת תפקידים במשפחה — שקיפות כלכלית, תקשורת מסודרת, סנכרון מלא.",tools:[{l:"סינכרון הטיפול המשפחתי",i:"👨‍👩‍👧‍👦",t:"tool"}],time:"10:01"},
+{q:"איך העובד יתמודד עם מתן תרופות?",a:"מערכת מעקב יומי — הגדרת תרופות, סימון מתן, לוח שנה, דוחות ושליחה לבני המשפחה.",tools:[{l:"ניהול ומעקב מתן תרופות",i:"💊",t:"mgmt"},{l:"מעקב ודיווח יומי",i:"📋",t:"mgmt"}],time:"10:04"},
+{q:"מה יקרה במקרה חירום?! העובד לבד עם אבא! 🆘",a:"כרטיס מטופל דיגיטלי — מצב רפואי, תפקודי ונתונים חיוניים. + פרוטוקול פעולה לעובד בשפתו.",tools:[{l:"פרוטוקול חירום",i:"🚨",t:"guide"},{l:"מדריך לעובד זר חדש",i:"📱",t:"guide"}],time:"10:07"},
+{q:"מגיע לנו תו נכה?",a:"מדריך שלב-אחר-שלב להוצאת תו נכה לקשיש לא נייד — תנאי זכאות, מסמכים, הגשה.",tools:[{l:"מדריך להוצאת תו נכה",i:"♿",t:"guide"}],time:"10:09"}
+];
+
+const allTools=[
+{name:"מחשבון שכר עובד זר",icon:"🧮",color:"orange"},
+{name:"ניהול הוצאות הטיפול",icon:"📊",color:"teal"},
+{name:"מדריך להגשת תביעת סיעוד",icon:"📋",color:"cyan"},
+{name:"מחשבון גמר חשבון",icon:"💳",color:"orange"},
+{name:"תאום ציפיות עם עובד זר",icon:"🤝",color:"purple"},
+{name:"סינכרון הטיפול המשפחתי",icon:"👨‍👩‍👧‍👦",color:"blue"},
+{name:"מדריך לחוזה העסקת עובד זר",icon:"📜",color:"cyan"},
+{name:"מעקב ודיווח יומי",icon:"📋",color:"teal"},
+{name:"בחירת ימי חג לעובד זר",icon:"📅",color:"blue"},
+{name:"כתיבת צוואה",icon:"📜",color:"purple"},
+{name:"מדריך לייפוי כוח מתמשך",icon:"⚖️",color:"cyan"},
+{name:"מצפן חיים",icon:"🧭",color:"teal"},
+{name:"ניהול ומעקב מתן תרופות",icon:"💊",color:"pink"},
+{name:"תיק כחול",icon:"📁",color:"blue"},
+{name:"פרוטוקול חירום",icon:"🚨",color:"orange"},
+{name:"תקשורת מטפל-מטופל",icon:"💬",color:"purple"},
+{name:"לוח חודשי להדפסה",icon:"🗓️",color:"blue"},
+{name:"ניהול ראיון לגיוס עובד זר",icon:"👤",color:"teal"},
+{name:"זכויות עובד זר – מחשבון ומדריך",icon:"⚖️",color:"cyan"},
+{name:"מדריך לעובד זר חדש",icon:"🌍",color:"purple"},
+{name:"מדריך להוצאת תו נכה",icon:"♿",color:"pink"}
+];
+
+const chatBody=document.getElementById('chatBody');
+const typingDots=document.getElementById('typingDots');
+
+D.forEach((item,idx)=>{
+  const pair=document.createElement('div');
+  pair.className='chat-pair';
+  pair.dataset.idx=idx;
+  const toolsHTML=item.tools.map(t=>`<span class="tool-card ${t.t}"><span class="tc-icon">${t.i}</span>${t.l}</span>`).join('');
+  pair.innerHTML=`
+    <div class="msg-q" id="q${idx}"><div class="q-text"><span class="q-num">${idx+1}</span> ${item.q}</div><div class="msg-time">${item.time} <span class="checks">✓✓</span></div></div>
+    <div class="msg-a-wrap" id="a${idx}"><div class="msg-a"><div class="answer-label"><span class="hub-icon">H</span> Hub2Care</div><div class="answer-body">${item.a}</div><div class="tool-cards">${toolsHTML}</div><div class="msg-time">${item.time}</div></div></div>
+  `;
+  chatBody.insertBefore(pair,typingDots);
+});
+
+const toolsGrid=document.getElementById('toolsGrid');
+allTools.forEach((t,i)=>{
+  const c=document.createElement('div');
+  c.className='ts-card';
+  c.style.transitionDelay=`${i*40}ms`;
+  c.innerHTML=`<div class="ts-icon ${t.color}">${t.icon}</div><div class="ts-name">${t.name}</div>`;
+  toolsGrid.appendChild(c);
+});
+
+const pairObs=new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(!entry.isIntersecting)return;
+    const pair=entry.target;
+    const idx=pair.dataset.idx;
+    const qEl=document.getElementById('q'+idx);
+    const aEl=document.getElementById('a'+idx);
+    qEl.classList.add('show');
+    setTimeout(()=>{typingDots.classList.add('active');pair.appendChild(typingDots);},350);
+    setTimeout(()=>{typingDots.classList.remove('active');aEl.classList.add('show');},1000);
+    pairObs.unobserve(pair);
+  });
+},{threshold:.25,rootMargin:'0px 0px -50px 0px'});
+
+document.querySelectorAll('.chat-pair').forEach(el=>pairObs.observe(el));
+
+const genObs=new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');genObs.unobserve(entry.target);}});
+},{threshold:.12,rootMargin:'0px 0px -30px 0px'});
+
+document.querySelectorAll('.summary-card,.ts-card').forEach(el=>genObs.observe(el));
+
+const cObs=new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(!entry.isIntersecting)return;
+    const el=entry.target;
+    const target=parseInt(el.dataset.count);
+    let cur=0;
+    const step=Math.max(1,Math.floor(target/35));
+    const iv=setInterval(()=>{cur+=step;if(cur>=target){cur=target;clearInterval(iv);}el.textContent=cur+'+';},30);
+    cObs.unobserve(el);
+  });
+},{threshold:.5});
+
+document.querySelectorAll('.s-num').forEach(el=>cObs.observe(el));
+</script>
+</body>
+</html>
